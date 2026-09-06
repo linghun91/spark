@@ -31,7 +31,6 @@ import me.lucko.spark.common.tick.TickHook;
 import me.lucko.spark.common.util.TimeUtil;
 import me.lucko.spark.proto.SparkProtos;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -50,7 +49,7 @@ public class WindowStatisticsCollector {
     private final SparkPlatform platform;
 
     /** Map of profiling window -> start time */
-    private final Map<Integer, Long> windowStartTimes = new HashMap<>();
+    private final Map<Integer, Long> windowStartTimes = new ConcurrentHashMap<>();
     /** Map of profiling window -> statistics */
     private final Map<Integer, SparkProtos.WindowStatistics> stats;
 
@@ -138,6 +137,7 @@ public class WindowStatisticsCollector {
 
     public void pruneStatistics(IntPredicate predicate) {
         this.stats.keySet().removeIf(predicate::test);
+        this.windowStartTimes.keySet().removeIf(predicate::test);
     }
 
     public Map<Integer, SparkProtos.WindowStatistics> export() {
