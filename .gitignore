@@ -5,3 +5,9 @@ out/
 run/
 *.iml
 .DS_Store
+
+# IDE(Eclipse/Buildship)生成文件，构建不需要
+.classpath
+.project
+.settings/
+.eclipse/
